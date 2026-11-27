@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="./src/css/output.css" rel="stylesheet">
+    <link rel="shortcut icon" href="./image/icon.png" type="image/x-icon">
+
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css"
+    />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css"
+    />
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    
+    <title>Weather &ndash;</title>
+</head>
+<body class="bg-main-card min-h-dvh w-full grid place-items-center p-3 xs:p-4 sm:p-6 antialiased selection:bg-sky-500/30">
+  <div class="w-full max-w-90 sm:max-w-110 md:max-w-130 mx-auto rounded-2xl sm:rounded-3xl p-px bg-linear-to-b from-white/25 via-white/10 to-white/4 shadow-[0_24px_60px_rgba(0,0,0,0.8)]">
+    <div class="w-full bg-[#0a0f1d] text-white rounded-[15px] sm:rounded-[23px] p-5 sm:p-8 relative overflow-hidden">
+      <div class="absolute inset-x-6 sm:inset-x-8 top-0 h-px bg-linear-to-r from-transparent via-white/40 to-transparent"></div>
+
+      <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-56 sm:w-85 h-35 bg-sky-400/15 blur-2xl rounded-full pointer-events-none"></div>
+
+      <p class="relative flex items-center gap-1.5 text-[11px] sm:text-xs">
+        <i class="ph ph-map-pin text-blue-500 text-sm shrink-0"></i>
+        <span id="location-text" class="text-white/50 tracking-wide truncate">Mendeteksi lokasi...</span>
+      </p>
+
+      <div class="relative mt-6 sm:mt-8">
+        <p class="text-[9px] sm:text-[10px] font-semibold tracking-[0.15em] text-white/40 uppercase">
+          CURRENT TIME
+        </p>
+        <div id="clock-time" class="text-[40px] sm:text-[54px] md:text-[60px] leading-none font-extralight text-white/95 tracking-tight mt-2 sm:mt-2.5 tabular-nums">
+          --:--
+        </div>
+        <div class="flex flex-wrap items-center gap-2 mt-3 sm:mt-3.5 text-[11px] sm:text-xs">
+          <span id="timezone-text" class="text-amber-500 font-semibold tracking-wide">---</span>
+          <span class="w-1 h-1 rounded-full bg-white/20"></span>
+          <span id="date-text" class="text-white/55 font-normal">---, --- --</span>
+        </div>
+      </div>
+
+      <div class="relative h-px bg-white/10 my-5 sm:my-7"></div>
+
+      <div class="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 gap-4 sm:gap-0 relative">
+        <div class="pr-0 sm:pr-4">
+          <p class="text-[9px] sm:text-[10px] font-semibold tracking-[0.15em] text-white/40 uppercase">
+            TEMPERATURE
+          </p>
+          <div class="flex items-baseline mt-1.5 sm:mt-2">
+            <span id="temp-value" class="text-[28px] sm:text-[34px] leading-none font-light text-white/95 tabular-nums">--</span>
+            <span class="text-xs sm:text-[15px] font-light text-white/50 ml-1">&deg;C</span>
+          </div>
+        </div>
+
+        <div class="hidden sm:block absolute left-1/2 top-1 bottom-1 w-px bg-white/10"></div>
+
+        <div class="pl-0 sm:pl-6 pt-3 sm:pt-0 border-t border-white/10 sm:border-t-0">
+          <p class="text-[9px] sm:text-[10px] font-semibold tracking-[0.15em] text-white/40 uppercase">
+            HUMIDITY
+          </p>
+          <div class="flex items-baseline mt-1.5 sm:mt-2">
+            <span id="humidity-value" class="text-[28px] sm:text-[34px] leading-none font-light text-white/95 tabular-nums">--</span>
+            <span class="text-xs sm:text-[15px] font-light text-white/50 ml-1">&percnt;</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative h-px bg-white/10 my-5 sm:my-7"></div>
+
+      <!-- Area Line Chart -->
+      <div class="relative">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <p class="text-[9px] sm:text-[10px] font-semibold tracking-[0.15em] text-white/40 uppercase flex items-center gap-1.5">
+            <i class="ph ph-chart-line-up text-sky-400 text-xs"></i>
+            TREND HISTORY
+          </p>
+
+          <div class="flex flex-row justify-evenlyitems-center space-x-3 text-[10px] text-white/55">
+            <span class="inline-flex items-center gap-1">
+              <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+              Temp (&deg;C)
+            </span>
+            
+            <span class="inline-flex items-center gap-1">
+              <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+              Humidity (&percnt;)
+            </span>
+          </div>
+        </div>
+
+        <div class="w-full h-40 sm:h-48 rounded-xl bg-white/2 p-80 sm:p-3">
+          <canvas id="sensorChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./src/js/main.js"></script>
+</body>
+</html>
