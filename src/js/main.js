@@ -160,7 +160,7 @@
     // ==========================================
     // 3. DATA SENSOR ESP8266 + DHT22
     // ==========================================
-    const ESP8266_ENDPOINT = 'http://192.168.100.217/sensor';
+    const ESP8266_ENDPOINT = 'http://10.187.14.88/sensor';
     let isFetching = false;
 
     async function fetchSensorData() {
@@ -170,7 +170,7 @@
       try {
         const response = await fetch(ESP8266_ENDPOINT, {
           cache: 'no-store',
-          signal: AbortSignal.timeout(1500)
+          signal: AbortSignal.timeout(4000)
         });
         if (!response.ok) throw new Error('HTTP error ' + response.status);
 

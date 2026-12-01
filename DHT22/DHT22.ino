@@ -11,13 +11,13 @@
 DHT dht(DHTPIN, DHTTYPE);
 ESP8266WebServer server(80);
 
-const char* ssid = "ACCESS POINT QINTHARA 4G";
-const char* password = "qinthara100@sukses";
+const char* ssid = "InfinixD";
+const char* password = "12345678";
 
 const float SUHU_BATAS = 30.0;              // Batas suhu alarm (°C)
 const unsigned long beepOnDuration = 200;   // Durasi buzzer bunyi (ms)
 const unsigned long beepOffDuration = 600;  // Durasi jeda senyap antar bunyi (ms)
-
+  
 float temperature = NAN;
 float humidity = NAN;
 bool alarmAktif = false;
